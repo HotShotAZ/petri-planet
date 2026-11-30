@@ -1,195 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 
 <html lang="en">
 
 <head>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 
-<meta name="apple-mobile-web-app-capable" content="yes"><title>Petri Planet V4 — Civilization Simulator</title>
+<title>Petri Planet V6</title>
 
 <style>
 
-:root{--bg:#08121f;--panel:#122238;--panel2:#192d45;--border:#2b4664;--text:#eef5ff;--muted:#9eb2ca;--blue:#55baff;--orange:#ffad67;--green:#62d6a1;--red:#ff667b;--gold:#f2d36b}
-
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#102b44,#07111c 50%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-
-header{padding:12px 15px;border-bottom:1px solid #29415c;background:#081522;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
-
-h1{font-size:18px;margin:0}h1 span{color:#7ecbff}header small{color:var(--muted)}
-
-main{max-width:1200px;margin:auto;padding:10px;display:grid;gap:10px}
-
-.panel{background:rgba(18,34,56,.95);border:1px solid var(--border);border-radius:14px;padding:11px;box-shadow:0 8px 24px #0002}
-
-.mapPanel{padding:8px}.maphead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 9px;font-size:13px;color:var(--muted)}
-
-canvas{width:100%;display:block;aspect-ratio:1.5;background:#12344c;border-radius:9px;touch-action:manipulation}
-
-.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.button{border:1px solid #355574;background:#1a3552;color:white;padding:10px 7px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}.button.primary{background:#176a9f;border-color:#2b91c8}.button.warn{background:#633747;border-color:#9a5369}.button:active{transform:scale(.98)}
-
-.status{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat{background:#0d1b2b;border-radius:10px;padding:8px}.stat .label{font-size:10px;color:var(--muted)}.stat .value{font-size:18px;font-weight:800;margin-top:2px}
-
-.factions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.faction{border-radius:11px;padding:9px;background:#0c1a29;border:1px solid #29415b}.faction h3{margin:0 0 6px;font-size:14px}.faction p{margin:4px 0;font-size:12px;color:var(--muted)}
-
-.trait{display:flex;align-items:center;gap:7px;margin:6px 0}.trait label{font-size:11px;width:78px;color:#c3d3e6}.trait input{flex:1;min-width:0;accent-color:#67bfff}.trait output{font-size:11px;width:24px;text-align:right;color:var(--muted)}
-
-.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.row input[type=text]{background:#091726;border:1px solid #38516d;color:white;padding:8px;border-radius:8px;min-width:0;flex:1}
-
-.events{max-height:310px;overflow:auto;font-size:12px;color:#c6d6e8}.event{padding:7px 2px;border-bottom:1px solid #20354b}
-
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}
-
-.foot{font-size:11px;color:var(--muted);text-align:center;padding:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.select{background:#0a1a2a;color:white;border:1px solid #35516e;border-radius:8px;padding:9px}
-
-.notice{color:#9fd7ff;font-size:12px;padding:5px 0}.rightcol{display:grid;gap:10px;align-content:start}.badge{display:inline-block;padding:3px 7px;border-radius:99px;background:#183653;color:#a9d9ff;font-size:10px;margin:2px}
-
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr)}.mapPanel{grid-row:span 2}.controls,.status{grid-column:1/-1}}
-
-@media(max-width:520px){header{padding:10px}h1{font-size:15px}main{padding:7px;gap:7px}.panel{padding:9px}.controls{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:repeat(2,1fr)}.factions,.two{grid-template-columns:1fr}.button{padding:11px 6px}}
+:root{--bg:#10151c;--panel:#1b2430;--panel2:#222e3c;--text:#e9f0f7;--muted:#9aabba;--line:#354456;--accent:#75d4a5;--warn:#ffc76a;--danger:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:12px 14px;background:#0c1117;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:5}h1{font-size:19px;margin:0}header small{color:var(--muted)}button,select,input{font:inherit;color:inherit}button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 10px;cursor:pointer}button:hover{filter:brightness(1.12)}button.primary{background:#246b4c;border-color:#398c65}button.danger{background:#632e35}button:disabled{opacity:.4}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;padding:10px;max-width:1500px;margin:auto}.mapbox,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.maptop{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;gap:8px;flex-wrap:wrap}.mapwrap{position:relative;background:#0c1c2c}.canvas{display:block;width:100%;height:auto;touch-action:manipulation}.mapfoot{padding:7px 10px;color:var(--muted);font-size:12px}.sidebar{display:flex;flex-direction:column;gap:10px}.panel{padding:10px}.panel h2{font-size:15px;margin:0 0 8px}.panel h3{font-size:13px;margin:12px 0 5px;color:#c7d8e8}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row>*{flex:1}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:var(--panel2);padding:8px;border-radius:8px}.stat .label{color:var(--muted);font-size:11px}.stat .value{font-size:17px;font-weight:700}.small{font-size:12px;color:var(--muted)}.bar{height:7px;background:#10161d;border-radius:10px;overflow:hidden;margin-top:4px}.bar>i{display:block;height:100%;background:var(--accent)}.civcard{border:1px solid var(--line);border-radius:9px;padding:8px;margin:7px 0}.civtitle{display:flex;align-items:center;gap:7px;font-weight:700}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}.citylist{max-height:170px;overflow:auto}.cityitem{display:flex;justify-content:space-between;gap:8px;padding:6px 3px;border-bottom:1px solid #303b49;cursor:pointer}.cityitem:hover{background:#2a3543}.log{max-height:180px;overflow:auto;font-size:12px}.log div{padding:4px 2px;border-bottom:1px solid #2c3846}.controlgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.controlgrid label{font-size:12px;color:var(--muted)}input[type=range]{width:100%}select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px;width:100%}.pill{display:inline-block;padding:2px 7px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:11px}.techlist{display:flex;flex-wrap:wrap;gap:4px}.tech{background:#294235;border:1px solid #416e56;border-radius:6px;padding:3px 6px;font-size:11px}.tech.locked{background:#222b35;border-color:#354455;color:#778899}.notice{color:var(--warn)}@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.panel.full{grid-column:1/-1}}@media(max-width:550px){header{align-items:flex-start}.sidebar{display:flex}.maptop button{padding:7px}.layout{padding:6px;gap:6px}.panel{padding:8px}}
 
 </style></head><body>
 
-<header><div><h1>🌎 <span>Petri Planet</span> — V4</h1><small>Emergent civilization sandbox</small></div><small id="yearBadge">Year 0</small></header>
-
-<main>
-
-<section class="panel mapPanel"><div class="maphead"><span>WORLD MAP · Tap a tile</span><span id="mapStatus">Paused</span></div><canvas id="world" width="900" height="600"></canvas><div class="legend" style="padding:8px 3px 2px"><span><i class="dot" style="background:#55baff"></i>Faction 1</span><span><i class="dot" style="background:#ffad67"></i>Faction 2</span><span>🟩 Fertile · ⛰ Mountains · 🌊 Ocean</span></div></section>
-
-<section class="panel"><div class="controls"><button class="button primary" id="run">▶ Run</button><button class="button" id="step">＋ 1 Year</button><button class="button" id="speed">⏩ Speed: 1x</button><button class="button warn" id="reset">↻ New World</button></div><div class="notice" id="message">World generated. Start the simulation or step one year.</div><div class="status" style="margin-top:7px"><div class="stat"><div class="label">YEAR</div><div class="value" id="year">0</div></div><div class="stat"><div class="label">POPULATION</div><div class="value" id="total">20</div></div><div class="stat"><div class="label">TECH LEVEL</div><div class="value" id="tech">0</div></div><div class="stat"><div class="label">LAND CONTROL</div><div class="value" id="land">0%</div></div></div></section>
-
-<section class="panel"><h3 style="margin:0 0 9px">🧬 Civilization Starting Traits</h3><div class="two">
-
-<div><div class="row"><input id="nameA" type="text" value="The Thinkers" maxlength="20"><input id="colorA" type="color" value="#55baff" style="width:40px;height:38px;border:0;background:none"></div>
-
-<div class="trait"><label>Innovation</label><input id="innovA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Aggression</label><input id="aggA" type="range" min="0" max="100" value="25"><output>25</output></div><div class="trait"><label>Cooperation</label><input id="coopA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Fertility</label><input id="fertA" type="range" min="0" max="100" value="60"><output>60</output></div></div>
-
-<div><div class="row"><input id="nameB" type="text" value="The Warriors" maxlength="20"><input id="colorB" type="color" value="#ffad67" style="width:40px;height:38px;border:0;background:none"></div>
-
-<div class="trait"><label>Innovation</label><input id="innovB" type="range" min="0" max="100" value="40"><output>40</output></div><div class="trait"><label>Aggression</label><input id="aggB" type="range" min="0" max="100" value="82"><output>82</output></div><div class="trait"><label>Cooperation</label><input id="coopB" type="range" min="0" max="100" value="42"><output>42</output></div><div class="trait"><label>Fertility</label><input id="fertB" type="range" min="0" max="100" value="72"><output>72</output></div></div></div>
-
-<div class="row" style="margin-top:9px"><button class="button" id="scenario">🧠 Brains vs Brawn</button><button class="button" id="randomTraits">🎲 Random Traits</button></div></section>
-
-<section class="panel rightcol"><h3 style="margin:0 0 8px">🏛️ Civilization Status</h3><div class="factions"><div class="faction" id="reportA"></div><div class="faction" id="reportB"></div></div><div><h3 style="margin:0 0 7px">📜 World History</h3><div class="events" id="events"></div></div></section>
-
-<section class="panel"><h3 style="margin:0 0 9px">🧪 Experiment</h3><div class="row"><label style="font-size:12px;color:var(--muted)">Years</label><select id="batch" class="select"><option>100</option><option selected>500</option><option>1000</option><option>5000</option><option>10000</option></select><button class="button primary" id="simulate">Run experiment</button></div><div id="experimentResult" class="notice">Batch-simulate years and inspect the outcome.</div></section>
-
-<div class="foot">Population is modeled in aggregate for mobile performance. Randomness + interacting systems create history.</div>
-
-</main>
-
-<script>
-
-(()=>{const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');const W=90,H=60;let terrain=[],owner=[],year=0,running=false,speed=1,timer=null,civs=[],events=[],selected=null;const $=id=>document.getElementById(id),rnd=Math.random,rand=(a,b)=>a+rnd()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-
-const techs=['Agriculture','Pottery','Bronze Working','Iron Tools','Writing','Sailing','Medicine','Engineering','Printing','Steam Power','Electricity','Sanitation','Industrialization','Computing','Automation','Spaceflight'];
-
-const govs=['Tribal Council','Monarchy','Republic','Democracy','Empire','Theocracy','Dictatorship','Federation'];
-
-const religions=['Animism','Sun Faith','Ancestor Worship','One God','Earth Covenant','Philosophy','No dominant faith'];
-
-const diseases=['Smallpox-like epidemic','Plague','Influenza outbreak','Cholera outbreak','Mysterious fever'];
-
-function makeWorld(){year=0;running=false;clearInterval(timer);terrain=Array.from({length:H},()=>Array(W).fill(0));owner=Array.from({length:H},()=>Array(W).fill(-1));
-
-for(let y=0;y<H;y++)for(let x=0;x<W;x++){let nx=x/W*2-1,ny=y/H*2-1;let noise=Math.sin(x*.22+Math.cos(y*.19))*.15+Math.cos(y*.31+x*.11)*.13+rand(-.12,.12);terrain[y][x]=Math.sqrt(nx*nx+ny*ny)<.9+noise?(rnd()<.13?2:1):0;}
-
-for(let k=0;k<11;k++){let cx=rand(4,W-4),cy=rand(4,H-4),rx=rand(3,10),ry=rand(2,7);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<1)terrain[y][x]=rnd()<.14?2:1;}
-
-let a=chooseLand(15,15),b=chooseLand(W-15,H-15);civs=[newCiv(0,a),newCiv(1,b)];owner[a.y][a.x]=0;owner[b.y][b.x]=1;events=[];log('The world awakens. Two small societies begin their history.');render();updateUI();}
-
-function chooseLand(x,y){for(let t=0;t<600;t++){let xx=clamp(Math.round(x+rand(-14,14)),0,W-1),yy=clamp(Math.round(y+rand(-11,11)),0,H-1);if(terrain[yy][xx]===1)return{x:xx,y:yy};}return{x,y};}
-
-function newCiv(id,pos){let name=$(id?'nameB':'nameA').value||'Civilization '+(id+1);return{id,name,color:$(id?'colorB':'colorA').value,traits:readTraits(id),pop:10,food:100,tech:0,territory:1,cities:[{x:pos.x,y:pos.y,pop:10,name:'Capital'}],alive:true,military:2,wealth:10,happiness:65,stability:70,government:'Tribal Council',religion:religions[Math.floor(rnd()*religions.length)],religionStrength:20,war:0,unrest:0,epidemic:0,knowledge:0,history:[]};}
-
-function readTraits(i){return{innovation:+$('innov'+(i?'B':'A')).value,aggression:+$('agg'+(i?'B':'A')).value,cooperation:+$('coop'+(i?'B':'A')).value,fertility:+$('fert'+(i?'B':'A')).value};}
-
-function log(msg){events.unshift({year,msg});if(events.length>160)events.pop();}
-
-function aliveCivs(){return civs.filter(c=>c.alive&&c.pop>0);}
-
-function tick(){year++;for(let c of civs){if(!c.alive||c.pop<=0)continue;c.traits=readTraits(c.id);
-
-let foodProduction=c.pop*(.38+c.traits.cooperation/250+c.tech*.025)*(1+c.cities.length*.08);c.food+=foodProduction;c.food-=c.pop*.33;
-
-let growth=.003+c.traits.fertility/10000+c.tech*.0003;if(c.food>c.pop*.7&&c.happiness>35)c.pop*=1+growth;else c.pop*=1+growth*.25;
-
-c.pop=Math.max(0,Math.floor(c.pop));c.food=Math.max(-1000,Math.min(100000000,c.food));c.happiness=clamp(c.happiness+(c.food>c.pop*.2?1:-3)+c.traits.cooperation*.008-rnd()*2,0,100);
-
-c.stability=clamp(c.stability+(c.happiness-55)*.025+c.traits.cooperation*.008-c.unrest*.04-rnd()*1.5,0,100);
-
-c.unrest=Math.max(0,c.unrest-(c.stability>50?1:0.2));
-
-if(c.food<c.pop*.12&&rnd()<.24){let loss=Math.floor(c.pop*rand(.015,.09));c.pop=Math.max(1,c.pop-loss);c.happiness-=12;c.unrest+=12;log('FAMINE in '+c.name+'! Food shortage kills '+loss.toLocaleString()+' people and sparks unrest.');}
-
-if(rnd()<.012){let disaster=['Drought','Flood','Wildfire','Crop blight','Severe storm'][Math.floor(rnd()*5)],loss=Math.floor(c.pop*rand(.002,.035));c.pop=Math.max(1,c.pop-loss);c.food*=rand(.55,.85);c.unrest+=rand(2,8);log(disaster+' strikes '+c.name+'; '+loss.toLocaleString()+' people lost.');}
-
-if(c.epidemic>0){let mortality=c.epidemic*(.018+Math.max(0,5-c.tech)*.004);let loss=Math.floor(c.pop*mortality);c.pop=Math.max(1,c.pop-loss);c.epidemic=Math.max(0,c.epidemic-1);c.happiness-=4;c.unrest+=3;if(c.epidemic===0)log('The epidemic fades in '+c.name+'.');}
-
-if(rnd()<.009){let disease=diseases[Math.floor(rnd()*diseases.length)];c.epidemic=rand(2,6);let loss=Math.floor(c.pop*rand(.005,.025));c.pop=Math.max(1,c.pop-loss);log(disease+' emerges in '+c.name+'. Medical knowledge and sanitation will affect its toll.');}
-
-let scienceChance=.004+c.traits.innovation/10000+c.pop/500000+c.tech*.0005;if(rnd()<scienceChance&&c.tech<techs.length){c.tech++;c.knowledge+=rand(3,10);let t=techs[c.tech-1];log(c.name+' develops '+t+'!');if(t==='Agriculture')c.food*=1.25;if(t==='Medicine'||t==='Sanitation')c.epidemic=Math.max(0,c.epidemic-1);}
-
-if(c.pop>20&&rnd()<.035+c.traits.cooperation/1500){let base=c.cities[Math.floor(rnd()*c.cities.length)],nx=clamp(base.x+Math.floor(rand(-5,6)),0,W-1),ny=clamp(base.y+Math.floor(rand(-5,6)),0,H-1);if(terrain[ny][nx]===1&&owner[ny][nx]===-1){owner[ny][nx]=c.id;c.territory++;if(rnd()<.12&&c.pop>80){c.cities.push({x:nx,y:ny,pop:Math.floor(c.pop/c.cities.length),name:'Settlement '+c.cities.length});log(c.name+' founds a new settlement.');}}}
-
-c.cities.forEach(s=>s.pop=Math.floor(c.pop/c.cities.length));c.wealth=Math.max(0,c.wealth+c.pop*.01+c.tech*.5-c.unrest*.1);c.military=Math.max(1,Math.floor(c.pop*(.015+c.traits.aggression/5000)+c.tech*.8));
-
-if(c.stability<25&&rnd()<.06){let old=c.government;c.government=govs[Math.floor(rnd()*govs.length)];c.stability=rand(30,60);c.unrest=0;c.happiness-=8;log('GOVERNMENT CRISIS: '+c.name+' overthrows '+old+' and becomes '+c.government+'.');}
-
-if(c.happiness<25&&rnd()<.04){c.unrest+=rand(10,25);log('Riots and protests spread through '+c.name+'.');}
-
-if(c.unrest>35&&rnd()<.035){let loss=Math.floor(c.pop*rand(.03,.12));c.pop-=loss;c.stability-=20;c.government='Civil War';log('CIVIL WAR in '+c.name+'! '+loss.toLocaleString()+' people perish amid rebellion.');}
-
-if(c.tech>=3&&rnd()<.003){let newRel=religions[Math.floor(rnd()*religions.length)];if(newRel!==c.religion){let old=c.religion;c.religion=newRel;c.religionStrength=rand(20,80);log('A religious movement replaces '+old+' with '+newRel+' in '+c.name+'.');}}
-
-if(rnd()<.002){c.government=govs[Math.floor(rnd()*govs.length)];c.stability-=rand(5,20);log(c.name+' undergoes political upheaval; the new government is '+c.government+'.');}
-
-if(c.pop<1){c.alive=false;log(c.name+' collapses and vanishes from history.');}
-
-}
-
-if(aliveCivs().length>=2&&rnd()<.012+(civs[0].traits.aggression+civs[1].traits.aggression)/18000){war();}
-
-if(year%100===0)log('Century '+year+': '+aliveCivs().map(c=>c.name+' ('+c.pop.toLocaleString()+')').join(' · ')||'No surviving civilizations.');
-
-if(year%4===0)render();updateUI();}
-
-function war(){let a=civs[0],b=civs[1];if(!a.alive||!b.alive)return;let powerA=a.military*(1+a.tech*.08)+a.traits.aggression*1.3+rand(0,20),powerB=b.military*(1+b.tech*.08)+b.traits.aggression*1.3+rand(0,20),winner=powerA>powerB?a:b,loser=winner===a?b:a;let casualties=Math.floor(loser.pop*rand(.015,.07)),wc=Math.floor(winner.pop*rand(.002,.025));loser.pop=Math.max(1,loser.pop-casualties);winner.pop=Math.max(1,winner.pop-wc);winner.food+=loser.food*.1;winner.unrest+=rand(1,7);loser.unrest+=rand(5,18);log('WAR: '+winner.name+' defeats '+loser.name+'. '+casualties.toLocaleString()+' casualties on the losing side.');
-
-if(loser.territory>1&&rnd()<.55){let cell=findOwnedCell(loser.id);if(cell){owner[cell.y][cell.x]=winner.id;winner.territory++;loser.territory--;log(winner.name+' annexes territory from '+loser.name+'.');}}
-
-if(loser.pop<winner.pop*.08&&rnd()<.25){loser.alive=false;winner.pop+=loser.pop;log(winner.name+' conquers and absorbs '+loser.name+'!');}}
-
-function findOwnedCell(id){for(let tries=0;tries<1000;tries++){let x=Math.floor(rnd()*W),y=Math.floor(rnd()*H);if(owner[y][x]===id)return{x,y};}return null;}
-
-function render(){let cw=canvas.width/W,ch=canvas.height/H;ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let o=owner[y][x];if(!terrain[y][x])ctx.fillStyle='#12344c';else if(terrain[y][x]===2)ctx.fillStyle='#637980';else if(o>=0)ctx.fillStyle=civs[o]?.color||'#777';else ctx.fillStyle=(x+y)%2?'#3d735b':'#477f64';ctx.fillRect(x*cw,y*ch,cw+1,ch+1);if(terrain[y][x]===2&&o<0){ctx.fillStyle='#a0adb0';ctx.fillRect(x*cw+cw*.3,y*ch+ch*.3,cw*.4,ch*.4);}}
-
-for(let c of civs){if(!c.alive)continue;for(let s of c.cities){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(3,Math.min(10,2+Math.sqrt(s.pop)/3)),0,Math.PI*2);ctx.fill();ctx.fillStyle=c.color;ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(2,Math.min(8,1.5+Math.sqrt(s.pop)/3)),0,Math.PI*2);ctx.fill();}}
-
-if(selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(selected.x*cw,selected.y*ch,cw,ch);}}
-
-function updateUI(){$('year').textContent=year;$('yearBadge').textContent='Year '+year;$('total').textContent=civs.reduce((s,c)=>s+(c.alive?c.pop:0),0).toLocaleString();$('tech').textContent=civs.reduce((s,c)=>s+c.tech,0);$('land').textContent=Math.round(civs.reduce((s,c)=>s+c.territory,0)/(W*H)*100)+'%';$('mapStatus').textContent=running?'Running':'Paused';for(let c of civs){let el=$('report'+(c.id?'B':'A'));el.innerHTML=`<h3 style="color:${c.color};margin:0 0 6px">${esc(c.name)} ${c.alive?'':'☠️'}</h3><p>Population: <b>${c.pop.toLocaleString()}</b></p><p>Settlements: ${c.cities.length}</p><p>Technology: ${c.tech?techs[Math.min(c.tech-1,techs.length-1)]:'Stone Age'} (${c.tech})</p><p>Government: ${esc(c.government)}</p><p>Religion: ${esc(c.religion)}</p><p>Territory: ${c.territory} tiles</p><p>Food reserve: ${Math.floor(c.food).toLocaleString()}</p><p>Happiness: ${Math.floor(c.happiness)} · Stability: ${Math.floor(c.stability)}</p><p>Military: ${c.military.toLocaleString()} · Unrest: ${Math.floor(c.unrest)}</p><p>${c.epidemic>0?'🦠 Epidemic active ('+Math.ceil(c.epidemic)+' years)':'🟢 No active epidemic'}</p>`;}$('events').innerHTML=events.map(e=>`<div class="event"><b>Year ${e.year}:</b> ${esc(e.msg)}</div>`).join('');}
-
-function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-
-function start(){if(running){running=false;clearInterval(timer);$('run').textContent='▶ Run';}else{running=true;$('run').textContent='⏸ Pause';timer=setInterval(()=>{for(let i=0;i<speed;i++)tick();},220);}updateUI();}
-
-$('run').onclick=start;$('step').onclick=()=>{if(!running)tick();};$('speed').onclick=()=>{speed=speed===1?5:speed===5?20:speed===20?100:1;$('speed').textContent='⏩ Speed: '+speed+'x';};$('reset').onclick=makeWorld;
-
-$('scenario').onclick=()=>{$('nameA').value='The Thinkers';$('nameB').value='The Warriors';$('innovA').value=78;$('aggA').value=25;$('coopA').value=78;$('fertA').value=60;$('innovB').value=40;$('aggB').value=82;$('coopB').value=42;$('fertB').value=72;makeWorld();};
-
-$('randomTraits').onclick=()=>{for(let id of ['A','B'])for(let t of ['innov','agg','coop','fert'])$(t+id).value=Math.floor(rnd()*100);makeWorld();};
-
-document.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('input',()=>el.nextElementSibling.value=el.value));
-
-document.querySelectorAll('input[type=text],input[type=color]').forEach(el=>el.addEventListener('change',()=>{civs.forEach(c=>{c.name=$(c.id?'nameB':'nameA').value;c.color=$(c.id?'colorB':'colorA').value;});render();updateUI();}));
-
-$('simulate').onclick=()=>{let n=+$('batch').value;running=false;clearInterval(timer);$('run').textContent='▶ Run';for(let i=0;i<n;i++)tick();$('experimentResult').textContent=`After ${n.toLocaleString()} years: ${civs.map(c=>c.name+': '+(c.alive?c.pop.toLocaleString()+' population, '+c.tech+' tech, '+c.government:'collapsed')).join(' | ')}.`;};
-
-canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);selected={x,y};let o=owner[y]?.[x];$('message').textContent=o>=0?`${civs[o].name} territory · Tile ${x},${y}`:terrain[y]?.[x]?'Unclaimed land':'Ocean tile';render();});
-
-makeWorld();
-
+<header><div><h1>🌍 Petri Planet <small>V6 · Civilization Simulator</small></h1><small id="subtitle">A world where history emerges</small></div><div class="row" style="flex:0 0 auto"><button id="runBtn" class="primary">▶ Run</button><button id="stepBtn">+1 year</button></div></header>
+
+<div class="layout"><main class="mapbox"><div class="maptop"><div class="row" style="flex:0 0 auto"><span class="pill" id="yearPill">Year 0</span><span class="pill" id="eraPill">Stone Age</span><span class="pill" id="speedPill">1×</span></div><div class="row" style="flex:0 0 auto"><button id="newBtn">🌎 New World</button><button id="pauseBtn">⏸</button></div></div><div class="mapwrap"><canvas id="world" class="canvas" width="960" height="600"></canvas></div><div class="mapfoot">Tap a city or land tile to inspect. Civilizations develop at different rates; there is no scripted winner.</div></main>
+
+<aside class="sidebar"><section class="panel"><h2>World controls</h2><div class="controlgrid"><label>World size<select id="size"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></label><label>Starting population<input id="startPop" type="range" min="2" max="100" value="25"><span id="startPopVal">25</span></label><label>Simulation speed<select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="100">100×</option></select></label><label>Scenario<select id="scenario"><option value="balanced">Balanced</option><option value="fertile">Fertile world</option><option value="harsh">Harsh world</option><option value="islands">Island world</option></select></label></div><div class="row" style="margin-top:8px"><button id="randomBtn">🎲 Randomize civs</button><button id="scenarioBtn">Apply scenario</button></div></section>
+
+<section class="panel full"><h2>World overview</h2><div class="statgrid" id="worldStats"></div></section><section class="panel full"><h2>Civilizations</h2><div id="civPanel"></div></section><section class="panel full"><h2>Selected place</h2><div id="selection">Tap the map to select a city.</div></section><section class="panel full"><h2>Settlements <span class="small">(population)</span></h2><div id="cities" class="citylist"></div></section><section class="panel full"><h2>World history</h2><div id="history" class="log"></div></section></aside></div>
+(()=>{
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');const W=canvas.width,H=canvas.height;
+const $=id=>document.getElementById(id);let timer=null,running=false,year=0,selected=null,world={},speed=1;
+const colors=['#e46d64','#5ca9ed','#dfc35f','#a978d9','#63c98d','#e58d50'];
+const techs={
+ 'Agriculture':{era:1,req:[],desc:'Cultivation and domestication',effect:{food:1.35}},
+ 'Food Storage':{era:1,req:['Agriculture'],desc:'Surplus survives lean seasons',effect:{famine:.72}},
+ 'Domestication':{era:1,req:['Agriculture'],desc:'Animal labor and food',effect:{food:1.15}},
+ 'Irrigation':{era:2,req:['Agriculture'],desc:'Water management',effect:{food:1.35}},
+ 'Pottery':{era:1,req:['Agriculture'],desc:'Storage and cooking',effect:{food:1.04}},
+ 'Trade':{era:2,req:['Agriculture'],desc:'Exchange goods and ideas',effect:{trade:1}},
+ 'Metallurgy':{era:2,req:['Agriculture'],desc:'Copper and bronze tools',effect:{food:1.08,war:1.12}},
+ 'Writing':{era:3,req:['Trade','Food Storage'],desc:'Records and administration',effect:{research:1.2}},
+ 'Mathematics':{era:3,req:['Writing'],desc:'Measurement and calculation',effect:{research:1.15}},
+ 'Roads':{era:3,req:['Trade','Writing'],desc:'Infrastructure and movement',effect:{trade:1.2}},
+ 'Government':{era:3,req:['Writing'],desc:'Formal institutions',effect:{stability:1.12}},
+ 'Ironworking':{era:4,req:['Metallurgy'],desc:'More effective tools and weapons',effect:{food:1.1,war:1.2}},
+ 'Sanitation':{era:4,req:['Writing','Government'],desc:'Clean water and waste management',effect:{disease:.7}},
+ 'Education':{era:5,req:['Writing','Mathematics','Government'],desc:'Organized learning',effect:{research:1.4}},
+ 'Engineering':{era:5,req:['Mathematics','Roads'],desc:'Large-scale construction',effect:{food:1.12,stability:1.1}},
+ 'Medicine':{era:6,req:['Education','Sanitation'],desc:'Evidence-based care and medical institutions',effect:{mortality:.75,disease:.75}},
+ 'Scientific Method':{era:6,req:['Education','Mathematics'],desc:'Systematic investigation',effect:{research:1.65}},
+ 'Vaccination':{era:7,req:['Medicine','Scientific Method'],desc:'Preventive immunity',effect:{disease:.5,mortality:.85}},
+ 'Industrialization':{era:7,req:['Engineering','Scientific Method','Trade'],desc:'Mechanized production',effect:{food:1.4,research:1.35}},
+ 'Electricity':{era:8,req:['Industrialization','Engineering'],desc:'Electrical infrastructure',effect:{food:1.15,research:1.2}},
+ 'Antibiotics':{era:8,req:['Medicine','Scientific Method','Industrialization'],desc:'Effective bacterial treatment',effect:{disease:.3,mortality:.6}},
+ 'Computing':{era:9,req:['Electricity','Education','Mathematics'],desc:'Digital information processing',effect:{research:1.8}},
+ 'Biotechnology':{era:9,req:['Medicine','Computing','Scientific Method'],desc:'Advanced biological sciences',effect:{mortality:.8,disease:.85}}
+};const eras=['Stone Age','Agricultural Age','Copper / Bronze Age','Early Civilization','Iron Age','Classical Age','Knowledge Age','Industrial Age','Modern Age','Contemporary'];
+function rand(a,b){return a+Math.random()*(b-a)}function choice(a){return a[Math.floor(Math.random()*a.length)]}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function fmt(n){if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e3)return (n/1e3).toFixed(1)+'K';return Math.round(n).toLocaleString()}function pct(n){return (n*100).toFixed(1)+'%'}
+const syllables=['Ar','Bel','Cor','Dar','Eld','Fen','Gal','Har','Is','Jun','Kel','Lor','Mor','Nor','Or','Pel','Qu','Ran','Sar','Tor','Val','Wen','Zan','Ash','Bri','Cal','Dun','Eri','Fal','Gor'];function namegen(){return choice(syllables)+choice(syllables)+choice(['a','ia','on','or','um','en','is','eth'])}
+function initialCohorts(p){return {c:p*.24,a:p*.65,e:p*.11}}
+function cityName(c){let n=namegen();while(c.cities.some(x=>x.name===n))n=namegen();return n}
+function makeCiv(id,name,color,trait){return {id,name,color,trait,tech:[],research:0,food:0,stability:70,happiness:65,government:'Tribal Council',religion:'Animism',military:0,trade:0,knowledge:0,era:0,history:[],cities:[],alive:true,yearsAtWar:0,warWith:null,innov:trait.innov,aggr:trait.aggr,coop:trait.coop,fert:trait.fert,health:45,education:0,urban:0,foodStress:0,lifeExp:28,lifeTrend:0,birthRate:0,deathRate:0,events:{},discoveries:0}}
+function terrainAt(x,y){let nx=x/W,ny=y/H;let continental=Math.sin(nx*7+1.3)*.25+Math.sin(ny*8+2)*.2+Math.cos(nx*12+ny*6)*.18+Math.sin(nx*4-ny*8)*.22;let edge=Math.min(nx,1-nx,ny,1-ny);let score=continental+edge*.65+rand(-.12,.12);if(score<.23)return 'water';if(score>.82)return 'mountain';if(score<.37)return 'desert';if(score>.56)return 'forest';return 'grass'}
+  function newWorld(){stop();year=0;selected=null;let size=$('size').value,scenario=$('scenario').value;let n=size==='small'?18:size==='large'?48:30;world={terrain:[],cities:[],civs:[],events:[],scenario,worldFood:0};for(let y=0;y<20;y++)for(let x=0;x<32;x++){let t=terrainAt(x*W/32,y*H/20);if(scenario==='fertile'&&t==='desert'&&Math.random()<.7)t='grass';if(scenario==='harsh'&&t==='grass'&&Math.random()<.35)t='desert';if(scenario==='islands'&&t!=='water'&&Math.random()<.22)t='water';world.terrain.push(t)}let traits=[{innov:rand(.8,1.35),aggr:rand(.25,.75),coop:rand(.5,1),fert:rand(.85,1.25)},{innov:rand(.8,1.35),aggr:rand(.25,.75),coop:rand(.5,1),fert:rand(.85,1.25)}];world.civs=[makeCiv(0,'Aurelia',colors[0],traits[0]),makeCiv(1,'Veyra',colors[1],traits[1])];for(let i=0;i<n;i++){let x=rand(35,W-35),y=rand(35,H-35);if(world.terrain[Math.floor(y/H*20)*32+Math.floor(x/W*32)]==='water')continue;let civ=world.civs[i%2];if(i<2){x=120+i*W*.72;y=H*.53}let pop=Number($('startPop').value)*1000*(scenario==='fertile'?1.25:scenario==='harsh'?.8:1);let city={id:'c'+i,name:cityName(civ),x,y,pop:pop,coh:initialCohorts(pop),capital:i===0||i===1,food:0,health:45,infra:0,damage:0,terrain:world.terrain[Math.floor(y/H*20)*32+Math.floor(x/W*32)],age:0,owner:civ.id,selected:false};civ.cities.push(city);world.cities.push(city)}if(world.cities.length<2){world.cities=[];for(let i=0;i<2;i++){let c=world.civs[i];let city={id:'cap'+i,name:cityName(c),x:150+i*650,y:300,pop:Number($('startPop').value)*1000,coh:initialCohorts(Number($('startPop').value)*1000),capital:true,food:0,health:45,infra:0,damage:0,terrain:'grass',age:0,owner:i,events:{}};c.cities.push(city);world.cities.push(city)}}addHistory('The first settlements appear. Humanity begins with no formal knowledge.');addHistory('Two independent cultures emerge: '+world.civs.map(c=>c.name).join(' and ')+'.');draw();render();}
+function addHistory(msg){world.events.unshift({year,msg});if(world.events.length>150)world.events.length=150}
+function techMultiplier(c,key){let m=1;for(const t of c.tech){let e=techs[t].effect[key];if(e)m*=e}return m}
+function terrainFood(t){return {grass:1,forest:.82,desert:.35,mountain:.55,water:.25}[t]||.6}
+function popCity(city){city.pop=city.coh.c+city.coh.a+city.coh.e}
+function civPop(c){return c.cities.reduce((s,x)=>s+x.pop,0)}
+function totalPop(){return world.civs.reduce((s,c)=>s+civPop(c),0)}
+function meanLife(c){let total=0,weight=0;for(let city of c.cities){total+=city.pop*city.lifeExp;weight+=city.pop}return weight?total/weight:0}
+function cityLife(city,c){let health=city.health, food=city.food, tech=techMultiplier(c,'mortality');let sanitation=techMultiplier(c,'disease');let base=21+health*.27+Math.min(8,food*.015)+Math.min(16,c.education*.1)+Math.min(12,c.urban*.05);return clamp(base*tech*(1/sanitation)+ (city.infra*.4),18,88)}
+function birthsDeaths(city,c){let p=city.pop,co=city.coh,life=city.lifeExp;let foodRatio=city.food/(p*.75+1);let stability=c.stability/100;let health=city.health/100;let ageAdult=co.a/p;let fertilityAgeFactor=clamp(ageAdult/.58,.45,1.2);let culturalFert=c.fert*(1.12-c.education*.0035)*(1-c.urban*.0015);let birthRate=clamp(.038*culturalFert*fertilityAgeFactor*(.55+foodRatio*.55)*(.7+stability*.3),.006,.06);let birthCount=co.a*birthRate;let baseChildMort=clamp(.026*(1-health)*1.6+ .012*(foodRatio<.65?1:0),.003,.06);let adultMort=clamp(.008+(1-health)*.018+(foodRatio<.6?.018:0),.002,.06);let elderMort=clamp(.075+(1-health)*.08+(foodRatio<.65?.05:0),.025,.25);baseChildMort*=techMultiplier(c,'mortality');adultMort*=techMultiplier(c,'mortality');elderMort*=techMultiplier(c,'mortality');let plague=city.events.plague||0;let famine=city.events.famine||0;let war=city.events.war||0;let epidemicMult=1+plague*2.3;let famineMult=1+famine*2.4;let deathsC=co.c*(baseChildMort*epidemicMult*famineMult+plague*.035+famine*.025);let deathsA=co.a*(adultMort*epidemicMult*famineMult+plague*.025+famine*.035+war*.018);let deathsE=co.e*(elderMort*epidemicMult*famineMult+plague*.045+famine*.07+war*.01);let migration=clamp((city.food/(p*.85+1)-1)*.025+ (c.stability-50)*.00025+ (city.health-50)*.00015,-.025,.035)*p;return {births:birthCount,deaths:deathsC+deathsA+deathsE,dc:deathsC,da:deathsA,de:deathsE,migration,birthRate,deathRate:(deathsC+deathsA+deathsE)/(p||1),life};}
+function ageCohorts(city,births,d){let c=city.coh.c,a=city.coh.a,e=city.coh.e;let childrenAfter=Math.max(0,c-d.dc);let ageUp=childrenAfter/13;let adultAfter=Math.max(0,a-d.da);let adultToElder=adultAfter/47;city.coh.c=childrenAfter-ageUp+births;city.coh.a=adultAfter+ageUp-adultToElder;city.coh.e=Math.max(0,e-d.de+adultToElder);}
+function foodProduction(city,c){let base=city.pop*.85*terrainFood(city.terrain)*(1+city.infra*.02)*techMultiplier(c,'food');let farming=c.tech.includes('Agriculture')?1.7:1;return base*farming*(.7+c.coop*.5)*(1-city.damage*.45)}
+ function techResearch(c){let p=civPop(c);let urban=c.cities.length?c.cities.reduce((s,x)=>s+x.pop,0)/c.cities.length:0;c.urban=clamp(Math.log10(Math.max(1,p))*5+c.cities.length*2,0,100);let literacy=c.tech.includes('Writing')?1.3:1;let edu=c.tech.includes('Education')?1.5:1;c.education=(c.tech.includes('Education')?35:0)+(c.tech.includes('Writing')?15:0);let research=(Math.sqrt(p/1000)*.012+c.innov*.018+c.trade*.008+c.urban*.002)*literacy*edu;c.research+=research;let available=Object.keys(techs).filter(t=>!c.tech.includes(t)&&techs[t].req.every(r=>c.tech.includes(r)));if(available.length&&c.research>=1){let pick=available.sort((a,b)=>techs[a].era-techs[b].era)[0];let cost=techs[pick].era*.7+1;if(c.research>=cost){c.research-=cost;c.tech.push(pick);c.discoveries++;addHistory(c.name+' discovers '+pick+'.');}}
+c.era=Math.max(0,...c.tech.map(t=>techs[t].era));}
+function chooseEvent(c,city){let r=Math.random();if(r<.018){city.events.famine=2;addHistory('Famine strikes '+city.name+' in '+c.name+'.');}else if(r<.033){city.events.plague=3;addHistory('An epidemic spreads through '+city.name+'.');}else if(r<.045){city.events.drought=2;addHistory('Drought damages harvests near '+city.name+'.');}else if(r<.052){city.damage=Math.min(.8,city.damage+.25);city.pop*=.97;city.coh.c*=.97;city.coh.a*=.97;city.coh.e*=.97;addHistory('A destructive disaster damages '+city.name+'.');}else if(r<.061&&c.cities.length>1){city.events.unrest=2;addHistory('Unrest erupts in '+city.name+'.');}}
+function annualCity(city,c){city.age++;city.health=clamp(city.health+(c.tech.includes('Sanitation')?2:0)+(c.tech.includes('Medicine')?1.5:0)+(city.food>city.pop?1.2:-1.4),10,95);city.lifeExp=cityLife(city,c);let prod=foodProduction(city,c);city.food+=prod;city.food-=city.pop*.72;city.food=Math.max(0,city.food);let foodRatio=city.food/(city.pop*.65+1);if(foodRatio<.45){city.events.famine=Math.max(city.events.famine||0,1);c.foodStress++;}else c.foodStress=Math.max(0,c.foodStress-1);if(city.events.drought){city.food*=.65;city.events.drought--;}if(city.events.famine){city.events.famine--;city.health=Math.max(10,city.health-5);c.stability-=2;}if(city.events.plague){city.events.plague--;city.health=Math.max(10,city.health-4);c.stability-=1.5;}if(city.events.unrest){city.events.unrest--;c.stability-=3;}chooseEvent(c,city);let d=birthsDeaths(city,c);ageCohorts(city,d.births,d);let migration=d.migration;if(migration<0){let m=Math.min(city.pop*.04,-migration);let ratio=m/(city.pop||1);city.coh.c*=1-ratio;city.coh.a*=1-ratio;city.coh.e*=1-ratio}else if(migration>0){city.coh.a+=migration*.65;city.coh.c+=migration*.25;city.coh.e+=migration*.1}popCity(city);city.pop=Math.max(30,city.pop);city.food=Math.min(city.food,city.pop*5+500);city.damage=Math.max(0,city.damage-.005);return d}
+function foundCities(c){if(c.cities.length>=7||civPop(c)<15000||c.tech.length<2||Math.random()>.006*c.coop)return;let parent=choice(c.cities);let x=clamp(parent.x+rand(-180,180),20,W-20),y=clamp(parent.y+rand(-140,140),20,H-20);let terrain=world.terrain[Math.floor(y/H*20)*32+Math.floor(x/W*32)];if(terrain==='water'||world.cities.some(z=>Math.hypot(z.x-x,z.y-y)<65))return;let transfer=Math.min(parent.pop*.12,Math.max(600,civPop(c)*.025));let ratio=transfer/parent.pop;parent.coh.c*=1-ratio;parent.coh.a*=1-ratio;parent.coh.e*=1-ratio;popCity(parent);let city={id:'city'+year+c.id+c.cities.length,name:cityName(c),x,y,pop:transfer,coh:initialCohorts(transfer),capital:false,food:transfer*.4,health:parent.health,infra:0,damage:0,terrain,age:0,owner:c.id,events:{}};c.cities.push(city);world.cities.push(city);addHistory(c.name+' establishes '+city.name+'.');}
+function diplomacy(){let [a,b]=world.civs;if(!a.cities.length||!b.cities.length)return;let dist=Math.min(...a.cities.flatMap(x=>b.cities.map(y=>Math.hypot(x.x-y.x))));if(!a.warWith&&!b.warWith&&dist<450&&Math.random()<.004*(a.aggr+b.aggr)){a.warWith=b.id;b.warWith=a.id;a.yearsAtWar=b.yearsAtWar=0;addHistory('War breaks out between '+a.name+' and '+b.name+'.')}if(a.warWith){a.yearsAtWar++;b.yearsAtWar++;for(let c of [a,b]){c.stability-=rand(1,2.5);let city=choice(c.cities);let casualties=city.pop*rand(.002,.012);city.coh.a=Math.max(0,city.coh.a-casualties);popCity(city);city.damage=Math.min(.6,city.damage+.03);city.events.war=1;}if(a.yearsAtWar>8||Math.random()<.025){a.warWith=b.warWith=null;addHistory('Exhaustion brings peace between '+a.name+' and '+b.name+'.')}}}
+ function tick(){year++;for(let c of world.civs){if(!c.alive)continue;c.stability=clamp(c.stability+rand(-.4,.6),5,100);c.happiness=clamp(c.happiness+(c.foodStress? -1: .25)+rand(-.5,.5),5,100);c.foodStress=0;c.trade=c.tech.includes('Trade')?Math.min(100,c.trade+Math.sqrt(civPop(c))*.003):0;for(let city of c.cities)annualCity(city,c);techResearch(c);foundCities(c);let p=civPop(c);c.military=Math.sqrt(p)*(.5+c.aggr)+(c.tech.includes('Metallurgy')?10:0);if(c.stability<18&&c.cities.length>1&&Math.random()<.003){let split=c.cities.pop();split.owner=2;addHistory('Civil unrest fragments '+c.name+'; '+split.name+' becomes independent (simulation event).');}if(p<100){c.alive=false;addHistory(c.name+' collapses; its remaining settlements are abandoned.')}}diplomacy();if(year%10===0)addHistory('Year '+year+': world population '+fmt(totalPop())+'.');render();draw();}
+function stop(){running=false;if(timer){clearInterval(timer);timer=null}$('runBtn').textContent='▶ Run'}
+function run(){if(running){stop();return}running=true;$('runBtn').textContent='⏸ Pause';timer=setInterval(()=>{for(let i=0;i<speed;i++)tick()},120)}
+function tileColor(t){return {water:'#18384f',grass:'#48784e',forest:'#28573e',desert:'#9d8151',mountain:'#777d82'}[t]}
+function draw(){ctx.clearRect(0,0,W,H);let tw=W/32,th=H/20;for(let y=0;y<20;y++)for(let x=0;x<32;x++){let t=world.terrain[y*32+x];ctx.fillStyle=tileColor(t);ctx.fillRect(x*tw,y*th,tw+1,th+1);if(t==='forest'){ctx.fillStyle='rgba(0,0,0,.13)';ctx.fillRect(x*tw,y*th,tw,th)}if(t==='mountain'){ctx.fillStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.moveTo(x*tw+tw*.2,y*th+th*.8);ctx.lineTo(x*tw+tw*.5,y*th+th*.15);ctx.lineTo(x*tw+tw*.8,y*th+th*.8);ctx.fill()}}
+// territory influence tint
+for(let city of world.cities){let c=world.civs.find(z=>z.id===city.owner);if(!c)continue;ctx.fillStyle=c.color+'22';ctx.beginPath();ctx.arc(city.x,city.y,Math.min(60,18+Math.sqrt(city.pop/1000)*3),0,Math.PI*2);ctx.fill()}
+for(let city of world.cities){let c=world.civs.find(z=>z.id===city.owner);if(!c)continue;let r=3+Math.min(12,Math.sqrt(city.pop/1000));ctx.fillStyle=c.color;ctx.strokeStyle='#17202a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(city.x,city.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();if(selected===city.id){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(city.x,city.y,r+5,0,Math.PI*2);ctx.stroke()}ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#14202a';ctx.strokeText(city.name,city.x,city.y-r-5);ctx.fillStyle='#fff';ctx.fillText(city.name,city.x,city.y-r-5);}}
+function render(){ $('yearPill').textContent='Year '+year;$('eraPill').textContent=world.civs.length?eras[Math.max(...world.civs.map(c=>c.era))]:'Stone Age';$('speedPill').textContent=speed+'×';let pop=totalPop(),cities=world.cities.length;let avgLife=world.civs.reduce((s,c)=>s+meanLife(c)*civPop(c),0)/(pop||1);$('worldStats').innerHTML=`<div class="stat"><div class="label">World population</div><div class="value">${fmt(pop)}</div></div><div class="stat"><div class="label">Settlements</div><div class="value">${cities}</div></div><div class="stat"><div class="label">Avg. life expectancy</div><div class="value">${avgLife.toFixed(1)} years</div></div><div class="stat"><div class="label">Known technologies</div><div class="value">${world.civs.reduce((s,c)=>s+c.tech.length,0)}</div></div>`;
+$('civPanel').innerHTML=world.civs.map(c=>{let p=civPop(c),life=meanLife(c),growth=c.birthRate-c.deathRate;return `<div class="civcard"><div class="civtitle"><span class="dot" style="background:${c.color}"></span>${c.name} <span class="pill">${eras[c.era]}</span></div><div class="statgrid" style="margin-top:6px"><div class="stat"><div class="label">Population</div><div class="value">${fmt(p)}</div></div><div class="stat"><div class="label">Life expectancy</div><div class="value">${life.toFixed(1)} yrs</div></div><div class="stat"><div class="label">Birth rate</div><div class="value">${pct(c.birthRate)}</div></div><div class="stat"><div class="label">Death rate</div><div class="value">${pct(c.deathRate)}</div></div><div class="stat"><div class="label">Stability</div><div class="value">${Math.round(c.stability)}%</div><div class="bar"><i style="width:${c.stability}%"></i></div></div><div class="stat"><div class="label">Health</div><div class="value">${Math.round(c.health)}%</div><div class="bar"><i style="width:${c.health}%"></i></div></div></div><div class="small" style="margin-top:5px">${c.government} · ${c.cities.length} cities · ${c.tech.length} technologies · ${c.warWith?'⚔️ At war':'Peace'}</div><h3>Discoveries</h3><div class="techlist">${c.tech.map(t=>`<span class="tech">${t}</span>`).join('')||'<span class="small">No discoveries yet</span>'}</div></div>`}).join('');
+$('cities').innerHTML=world.cities.slice().sort((a,b)=>b.pop-a.pop).map(city=>{let c=world.civs.find(z=>z.id===city.owner);return `<div class="cityitem" onclick="window.selectCity('${city.id}')"><span><span class="dot" style="background:${c?.color||'#888'}"></span> ${city.name}${city.capital?' ★':''}</span><strong>${fmt(city.pop)}</strong></div>`}).join('');$('history').innerHTML=world.events.map(e=>`<div><span class="small">Year ${e.year}</span> ${e.msg}</div>`).join('');
+for(let c of world.civs){let p=civPop(c);c.birthRate=c.cities.reduce((s,x)=>s+(x.pop?birthsDeaths(x,c).birthRate*x.pop:0),0)/(p||1);c.deathRate=c.cities.reduce((s,x)=>s+(x.pop?birthsDeaths(x,c).deathRate*x.pop:0),0)/(p||1);c.health=c.cities.reduce((s,x)=>s+x.health*x.pop,0)/(p||1)}if(selected)showSelection(selected);}
+window.selectCity=id=>{selected=id;showSelection(id);draw()};function showSelection(id){let city=world.cities.find(x=>x.id===id);if(!city){$('selection').innerHTML='Selected tile';return}let c=world.civs.find(x=>x.id===city.owner);let d=birthsDeaths(city,c);$('selection').innerHTML=`<div class="civtitle"><span class="dot" style="background:${c.color}"></span>${city.name} ${city.capital?'★ Capital':''}</div><div class="statgrid"><div class="stat"><div class="label">Population</div><div class="value">${fmt(city.pop)}</div></div><div class="stat"><div class="label">Life expectancy</div><div class="value">${city.lifeExp.toFixed(1)} yrs</div></div><div class="stat"><div class="label">Children (0–12)</div><div class="value">${fmt(city.coh.c)}</div></div><div class="stat"><div class="label">Adults</div><div class="value">${fmt(city.coh.a)}</div></div><div class="stat"><div class="label">Elderly (65+)</div><div class="value">${fmt(city.coh.e)}</div></div><div class="stat"><div class="label">Health</div><div class="value">${Math.round(city.health)}%</div></div></div><h3>Annual demographic flow (estimated)</h3><div class="small">Births: +${fmt(d.births)} · Deaths: −${fmt(d.deaths)} · Migration: ${d.migration>=0?'+':''}${fmt(d.migration)}<br>Food reserve: ${fmt(city.food)} · Terrain: ${city.terrain} · Settlement age: ${city.age} years</div><h3>Active conditions</h3><div>${['famine','plague','drought','unrest'].filter(k=>city.events[k]).map(k=>`<span class="pill notice">${k} (${city.events[k]})</span>`).join('')||'<span class="small">None</span>'}</div>`}
+canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;let nearest=world.cities.reduce((best,c)=>Math.hypot(c.x-x,c.y-y)<Math.hypot(best?.x-x||999,best?.y-y||999)?c:best,null);if(nearest&&Math.hypot(nearest.x-x,nearest.y-y)<30)window.selectCity(nearest.id);else{$('selection').innerHTML=`<b>Terrain</b><br>${world.terrain[Math.floor(y/H*20)*32+Math.floor(x/W*32)]||'Unknown'}<br><span class="small">No settlement here.</span>`;selected=null;draw()}});
+$('runBtn').onclick=run;$('stepBtn').onclick=()=>{if(!running)tick()};$('pauseBtn').onclick=stop;$('newBtn').onclick=newWorld;$('size').onchange=newWorld;$('speed').onchange=e=>{speed=Number(e.target.value);$('speedPill').textContent=speed+'×';if(running){stop();run()}};$('startPop').oninput=e=>$('startPopVal').textContent=e.target.value;$('randomBtn').onclick=()=>{world.civs.forEach(c=>{c.innov=rand(.7,1.5);c.aggr=rand(.1,.95);c.coop=rand(.2,1);c.fert=rand(.7,1.5)});addHistory('Cultural traits shift across the starting populations.');render()};$('scenarioBtn').onclick=newWorld;
+newWorld();
 })();
-
-</script></body></html>
+</script></body></html> 
