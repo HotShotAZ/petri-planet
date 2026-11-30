@@ -1,44 +1,195 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><title>Petri Planet — V3</title>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Petri Planet V4 — Civilization Simulator</title>
+
 <style>
-:root{--bg:#08121f;--panel:#122238;--panel2:#192d45;--border:#2b4664;--text:#eef5ff;--muted:#9eb2ca;--blue:#55baff;--orange:#ffad67;--green:#62d6a1;--red:#ff667b;--gold:#f2d36b}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#102b44,#07111c 50%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{padding:14px 16px;border-bottom:1px solid #29415c;background:#081522;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}h1{font-size:18px;margin:0}h1 span{color:#7ecbff}header small{color:var(--muted)}main{max-width:1100px;margin:auto;padding:12px;display:grid;gap:12px}.panel{background:rgba(18,34,56,.95);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 8px 24px #0002}.mapPanel{padding:8px}.maphead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 9px;font-size:13px;color:var(--muted)}canvas{width:100%;display:block;height:auto;aspect-ratio:1.5;background:#12344c;border-radius:9px;touch-action:manipulation}.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.button{border:1px solid #355574;background:#1a3552;color:white;padding:11px 8px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}.button.primary{background:#176a9f;border-color:#2b91c8}.button.warn{background:#633747;border-color:#9a5369}.button:active{transform:scale(.98)}.status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#0d1b2b;border-radius:10px;padding:9px}.stat .label{font-size:11px;color:var(--muted)}.stat .value{font-size:19px;font-weight:800;margin-top:2px}.factions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.faction{border-radius:11px;padding:10px;background:#0c1a29;border:1px solid #29415b}.faction h3{margin:0 0 6px;font-size:15px}.faction p{margin:4px 0;font-size:12px;color:var(--muted)}.trait{display:flex;align-items:center;gap:8px;margin:7px 0}.trait label{font-size:12px;width:85px;color:#c3d3e6}.trait input{flex:1;min-width:0;accent-color:#67bfff}.trait output{font-size:11px;width:25px;text-align:right;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input[type=text]{background:#091726;border:1px solid #38516d;color:white;padding:8px;border-radius:8px;min-width:0;flex:1}.events{max-height:230px;overflow:auto;font-size:12px;color:#c6d6e8}.event{padding:7px 2px;border-bottom:1px solid #20354b}.event b{color:#f1d67b}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}.foot{font-size:11px;color:var(--muted);text-align:center;padding:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.select{background:#0a1a2a;color:white;border:1px solid #35516e;border-radius:8px;padding:9px}.notice{color:#9fd7ff;font-size:12px;padding:5px 0}@media(min-width:850px){main{grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr)}.mapPanel{grid-row:span 2}.controls,.status{grid-column:1/-1}.rightcol{display:grid;gap:12px;align-content:start}}@media(max-width:520px){header{padding:11px}h1{font-size:16px}main{padding:8px;gap:8px}.panel{padding:10px}.controls{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:repeat(2,1fr)}.factions{grid-template-columns:1fr}.two{grid-template-columns:1fr}.button{padding:12px 7px}.maphead{font-size:12px}}
+
+:root{--bg:#08121f;--panel:#122238;--panel2:#192d45;--border:#2b4664;--text:#eef5ff;--muted:#9eb2ca;--blue:#55baff;--orange:#ffad67;--green:#62d6a1;--red:#ff667b;--gold:#f2d36b}
+
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#102b44,#07111c 50%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+
+header{padding:12px 15px;border-bottom:1px solid #29415c;background:#081522;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+
+h1{font-size:18px;margin:0}h1 span{color:#7ecbff}header small{color:var(--muted)}
+
+main{max-width:1200px;margin:auto;padding:10px;display:grid;gap:10px}
+
+.panel{background:rgba(18,34,56,.95);border:1px solid var(--border);border-radius:14px;padding:11px;box-shadow:0 8px 24px #0002}
+
+.mapPanel{padding:8px}.maphead{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 9px;font-size:13px;color:var(--muted)}
+
+canvas{width:100%;display:block;aspect-ratio:1.5;background:#12344c;border-radius:9px;touch-action:manipulation}
+
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.button{border:1px solid #355574;background:#1a3552;color:white;padding:10px 7px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}.button.primary{background:#176a9f;border-color:#2b91c8}.button.warn{background:#633747;border-color:#9a5369}.button:active{transform:scale(.98)}
+
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat{background:#0d1b2b;border-radius:10px;padding:8px}.stat .label{font-size:10px;color:var(--muted)}.stat .value{font-size:18px;font-weight:800;margin-top:2px}
+
+.factions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.faction{border-radius:11px;padding:9px;background:#0c1a29;border:1px solid #29415b}.faction h3{margin:0 0 6px;font-size:14px}.faction p{margin:4px 0;font-size:12px;color:var(--muted)}
+
+.trait{display:flex;align-items:center;gap:7px;margin:6px 0}.trait label{font-size:11px;width:78px;color:#c3d3e6}.trait input{flex:1;min-width:0;accent-color:#67bfff}.trait output{font-size:11px;width:24px;text-align:right;color:var(--muted)}
+
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.row input[type=text]{background:#091726;border:1px solid #38516d;color:white;padding:8px;border-radius:8px;min-width:0;flex:1}
+
+.events{max-height:310px;overflow:auto;font-size:12px;color:#c6d6e8}.event{padding:7px 2px;border-bottom:1px solid #20354b}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px}
+
+.foot{font-size:11px;color:var(--muted);text-align:center;padding:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.select{background:#0a1a2a;color:white;border:1px solid #35516e;border-radius:8px;padding:9px}
+
+.notice{color:#9fd7ff;font-size:12px;padding:5px 0}.rightcol{display:grid;gap:10px;align-content:start}.badge{display:inline-block;padding:3px 7px;border-radius:99px;background:#183653;color:#a9d9ff;font-size:10px;margin:2px}
+
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr)}.mapPanel{grid-row:span 2}.controls,.status{grid-column:1/-1}}
+
+@media(max-width:520px){header{padding:10px}h1{font-size:15px}main{padding:7px;gap:7px}.panel{padding:9px}.controls{grid-template-columns:repeat(2,1fr)}.status{grid-template-columns:repeat(2,1fr)}.factions,.two{grid-template-columns:1fr}.button{padding:11px 6px}}
+
 </style></head><body>
-<header><div><h1>🌎 <span>Petri Planet</span> — Sandbox V3</h1><small>Mobile-first civilization experiment</small></div><small id="yearBadge">Year 0</small></header>
+
+<header><div><h1>🌎 <span>Petri Planet</span> — V4</h1><small>Emergent civilization sandbox</small></div><small id="yearBadge">Year 0</small></header>
+
 <main>
-<section class="panel mapPanel"><div class="maphead"><span>WORLD MAP · Tap land to inspect</span><span id="mapStatus">Ready</span></div><canvas id="world" width="900" height="600" aria-label="Simulation map"></canvas><div class="legend" style="padding:8px 3px 2px"><span><i class="dot" style="background:#56b8ff"></i>Blue civilization</span><span><i class="dot" style="background:#ffad67"></i>Orange civilization</span><span>🟩 Fertile · 🟫 Mountain · 🌊 Ocean</span></div></section>
-<section class="panel"><div class="controls"><button class="button primary" id="run">▶ Run</button><button class="button" id="step">＋ 1 Year</button><button class="button" id="speed">⏩ Speed: 1x</button><button class="button warn" id="reset">↻ New World</button></div><div class="notice" id="message">World generated. Press Run or advance a year.</div><div class="status" style="margin-top:8px"><div class="stat"><div class="label">YEAR</div><div class="value" id="year">0</div></div><div class="stat"><div class="label">TOTAL POPULATION</div><div class="value" id="total">20</div></div><div class="stat"><div class="label">TECH LEVEL</div><div class="value" id="tech">0</div></div><div class="stat"><div class="label">LAND CONTROL</div><div class="value" id="land">0%</div></div></div></section>
-<section class="panel"><h3 style="margin:0 0 10px">🧬 Civilization Setup</h3><div class="two"><div><div class="row"><input id="nameA" type="text" value="The Thinkers" maxlength="18"><input id="colorA" type="color" value="#55baff" aria-label="Blue faction color" style="width:42px;height:38px;border:0;background:none"></div><div class="trait"><label>Innovation</label><input id="innovA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Aggression</label><input id="aggA" type="range" min="0" max="100" value="25"><output>25</output></div><div class="trait"><label>Cooperation</label><input id="coopA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Fertility</label><input id="fertA" type="range" min="0" max="100" value="60"><output>60</output></div></div><div><div class="row"><input id="nameB" type="text" value="The Warriors" maxlength="18"><input id="colorB" type="color" value="#ffad67" aria-label="Orange faction color" style="width:42px;height:38px;border:0;background:none"></div><div class="trait"><label>Innovation</label><input id="innovB" type="range" min="0" max="100" value="40"><output>40</output></div><div class="trait"><label>Aggression</label><input id="aggB" type="range" min="0" max="100" value="82"><output>82</output></div><div class="trait"><label>Cooperation</label><input id="coopB" type="range" min="0" max="100" value="42"><output>42</output></div><div class="trait"><label>Fertility</label><input id="fertB" type="range" min="0" max="100" value="72"><output>72</output></div></div></div><div class="row" style="margin-top:10px"><button class="button" id="scenario">🧠 Brains vs Brawn</button><button class="button" id="randomTraits">🎲 Random Traits</button></div></section>
-<section class="panel rightcol"><h3 style="margin:0 0 10px">🏛️ Civilization Report</h3><div class="factions"><div class="faction" id="reportA"><h3 style="color:#55baff">The Thinkers</h3><p>Population: <b>10</b></p><p>Settlements: 1</p><p>Tech: Stone Age</p><p>Territory: 0</p><p>Food: 100</p></div><div class="faction" id="reportB"><h3 style="color:#ffad67">The Warriors</h3><p>Population: <b>10</b></p><p>Settlements: 1</p><p>Tech: Stone Age</p><p>Territory: 0</p><p>Food: 100</p></div></div><div style="margin-top:10px"><h3 style="margin:0 0 7px">📜 History</h3><div class="events" id="events"></div></div></section>
-<section class="panel"><h3 style="margin:0 0 10px">🧪 Experiment</h3><div class="row"><label style="font-size:12px;color:var(--muted)">Years to simulate</label><select id="batch" class="select"><option>100</option><option selected>500</option><option>1000</option><option>5000</option></select><button class="button primary" id="simulate">Run experiment</button></div><div id="experimentResult" class="notice">Runs a batch of years in this world and reports the outcome.</div></section>
-<div class="foot">All outcomes emerge from simulation rules + random events. No scripted winner.</div>
+
+<section class="panel mapPanel"><div class="maphead"><span>WORLD MAP · Tap a tile</span><span id="mapStatus">Paused</span></div><canvas id="world" width="900" height="600"></canvas><div class="legend" style="padding:8px 3px 2px"><span><i class="dot" style="background:#55baff"></i>Faction 1</span><span><i class="dot" style="background:#ffad67"></i>Faction 2</span><span>🟩 Fertile · ⛰ Mountains · 🌊 Ocean</span></div></section>
+
+<section class="panel"><div class="controls"><button class="button primary" id="run">▶ Run</button><button class="button" id="step">＋ 1 Year</button><button class="button" id="speed">⏩ Speed: 1x</button><button class="button warn" id="reset">↻ New World</button></div><div class="notice" id="message">World generated. Start the simulation or step one year.</div><div class="status" style="margin-top:7px"><div class="stat"><div class="label">YEAR</div><div class="value" id="year">0</div></div><div class="stat"><div class="label">POPULATION</div><div class="value" id="total">20</div></div><div class="stat"><div class="label">TECH LEVEL</div><div class="value" id="tech">0</div></div><div class="stat"><div class="label">LAND CONTROL</div><div class="value" id="land">0%</div></div></div></section>
+
+<section class="panel"><h3 style="margin:0 0 9px">🧬 Civilization Starting Traits</h3><div class="two">
+
+<div><div class="row"><input id="nameA" type="text" value="The Thinkers" maxlength="20"><input id="colorA" type="color" value="#55baff" style="width:40px;height:38px;border:0;background:none"></div>
+
+<div class="trait"><label>Innovation</label><input id="innovA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Aggression</label><input id="aggA" type="range" min="0" max="100" value="25"><output>25</output></div><div class="trait"><label>Cooperation</label><input id="coopA" type="range" min="0" max="100" value="78"><output>78</output></div><div class="trait"><label>Fertility</label><input id="fertA" type="range" min="0" max="100" value="60"><output>60</output></div></div>
+
+<div><div class="row"><input id="nameB" type="text" value="The Warriors" maxlength="20"><input id="colorB" type="color" value="#ffad67" style="width:40px;height:38px;border:0;background:none"></div>
+
+<div class="trait"><label>Innovation</label><input id="innovB" type="range" min="0" max="100" value="40"><output>40</output></div><div class="trait"><label>Aggression</label><input id="aggB" type="range" min="0" max="100" value="82"><output>82</output></div><div class="trait"><label>Cooperation</label><input id="coopB" type="range" min="0" max="100" value="42"><output>42</output></div><div class="trait"><label>Fertility</label><input id="fertB" type="range" min="0" max="100" value="72"><output>72</output></div></div></div>
+
+<div class="row" style="margin-top:9px"><button class="button" id="scenario">🧠 Brains vs Brawn</button><button class="button" id="randomTraits">🎲 Random Traits</button></div></section>
+
+<section class="panel rightcol"><h3 style="margin:0 0 8px">🏛️ Civilization Status</h3><div class="factions"><div class="faction" id="reportA"></div><div class="faction" id="reportB"></div></div><div><h3 style="margin:0 0 7px">📜 World History</h3><div class="events" id="events"></div></div></section>
+
+<section class="panel"><h3 style="margin:0 0 9px">🧪 Experiment</h3><div class="row"><label style="font-size:12px;color:var(--muted)">Years</label><select id="batch" class="select"><option>100</option><option selected>500</option><option>1000</option><option>5000</option><option>10000</option></select><button class="button primary" id="simulate">Run experiment</button></div><div id="experimentResult" class="notice">Batch-simulate years and inspect the outcome.</div></section>
+
+<div class="foot">Population is modeled in aggregate for mobile performance. Randomness + interacting systems create history.</div>
+
 </main>
+
 <script>
-(()=>{const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');const W=90,H=60;let land=[],owner=[],year=0,running=false,speed=1,timer=null,civs=[],events=[],techTotal=0,seed=0,selected=null;const $=id=>document.getElementById(id);const rnd=Math.random;const rand=(a,b)=>a+rnd()*(b-a);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function makeWorld(){year=0;running=false;clearInterval(timer);land=Array.from({length:H},()=>Array(W).fill(0));owner=Array.from({length:H},()=>Array(W).fill(-1));for(let y=0;y<H;y++)for(let x=0;x<W;x++){let nx=x/W*2-1,ny=y/H*2-1;let n=Math.sin(x*.22+Math.cos(y*.19))*0.15+Math.cos(y*.31+x*.11)*.13+rand(-.12,.12);let d=Math.sqrt(nx*nx+ny*ny);land[y][x]=(d<.9+n)?(rnd()<.1?2:1):0;} // add islands
-for(let k=0;k<9;k++){let cx=rand(5,W-5),cy=rand(5,H-5),rx=rand(3,9),ry=rand(2,6);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<1)land[y][x]=rnd()<.13?2:1;}
-let a=chooseLand(15,15),b=chooseLand(W-15,H-15);civs=[newCiv(0,a),newCiv(1,b)];owner[a.y][a.x]=0;owner[b.y][b.x]=1;for(let i=0;i<10;i++){civs[0].people.push(person());civs[1].people.push(person());}events=[];techTotal=0;log('The world awakens. Two small societies begin their history.');render();updateUI();}
-function chooseLand(x,y){for(let t=0;t<500;t++){let xx=clamp(Math.round(x+rand(-12,12)),0,W-1),yy=clamp(Math.round(y+rand(-10,10)),0,H-1);if(land[yy][xx])return{x:xx,y:yy};}return{x,y};}
-function newCiv(id,pos){return{id,name:$(id?'nameB':'nameA').value||('Faction '+(id+1)),color:$(id?'colorB':'colorA').value,traits:readTraits(id),people:[],food:100,tech:0,territory:1,settlements:[{x:pos.x,y:pos.y,pop:10}],alive:true,war:0,wealth:0};}
+
+(()=>{const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');const W=90,H=60;let terrain=[],owner=[],year=0,running=false,speed=1,timer=null,civs=[],events=[],selected=null;const $=id=>document.getElementById(id),rnd=Math.random,rand=(a,b)=>a+rnd()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const techs=['Agriculture','Pottery','Bronze Working','Iron Tools','Writing','Sailing','Medicine','Engineering','Printing','Steam Power','Electricity','Sanitation','Industrialization','Computing','Automation','Spaceflight'];
+
+const govs=['Tribal Council','Monarchy','Republic','Democracy','Empire','Theocracy','Dictatorship','Federation'];
+
+const religions=['Animism','Sun Faith','Ancestor Worship','One God','Earth Covenant','Philosophy','No dominant faith'];
+
+const diseases=['Smallpox-like epidemic','Plague','Influenza outbreak','Cholera outbreak','Mysterious fever'];
+
+function makeWorld(){year=0;running=false;clearInterval(timer);terrain=Array.from({length:H},()=>Array(W).fill(0));owner=Array.from({length:H},()=>Array(W).fill(-1));
+
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){let nx=x/W*2-1,ny=y/H*2-1;let noise=Math.sin(x*.22+Math.cos(y*.19))*.15+Math.cos(y*.31+x*.11)*.13+rand(-.12,.12);terrain[y][x]=Math.sqrt(nx*nx+ny*ny)<.9+noise?(rnd()<.13?2:1):0;}
+
+for(let k=0;k<11;k++){let cx=rand(4,W-4),cy=rand(4,H-4),rx=rand(3,10),ry=rand(2,7);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<1)terrain[y][x]=rnd()<.14?2:1;}
+
+let a=chooseLand(15,15),b=chooseLand(W-15,H-15);civs=[newCiv(0,a),newCiv(1,b)];owner[a.y][a.x]=0;owner[b.y][b.x]=1;events=[];log('The world awakens. Two small societies begin their history.');render();updateUI();}
+
+function chooseLand(x,y){for(let t=0;t<600;t++){let xx=clamp(Math.round(x+rand(-14,14)),0,W-1),yy=clamp(Math.round(y+rand(-11,11)),0,H-1);if(terrain[yy][xx]===1)return{x:xx,y:yy};}return{x,y};}
+
+function newCiv(id,pos){let name=$(id?'nameB':'nameA').value||'Civilization '+(id+1);return{id,name,color:$(id?'colorB':'colorA').value,traits:readTraits(id),pop:10,food:100,tech:0,territory:1,cities:[{x:pos.x,y:pos.y,pop:10,name:'Capital'}],alive:true,military:2,wealth:10,happiness:65,stability:70,government:'Tribal Council',religion:religions[Math.floor(rnd()*religions.length)],religionStrength:20,war:0,unrest:0,epidemic:0,knowledge:0,history:[]};}
+
 function readTraits(i){return{innovation:+$('innov'+(i?'B':'A')).value,aggression:+$('agg'+(i?'B':'A')).value,cooperation:+$('coop'+(i?'B':'A')).value,fertility:+$('fert'+(i?'B':'A')).value};}
-function person(){return{age:Math.floor(rand(0,35)),health:100};}
-function log(msg){events.unshift({year,msg});if(events.length>90)events.pop();}
-function tick(){year++;for(let c of civs){if(!c.alive)continue;c.traits=readTraits(c.id);c.food+=c.people.length*(.55+c.traits.cooperation/250);c.food-=c.people.length*.35;let birthRate=.002+c.traits.fertility/10000;for(let p of c.people){p.age++;p.health-=rand(0,.2);if(p.age>55)p.health-=.5;if(p.age>75)p.health-=rand(.3,1.1);}let deaths=c.people.filter(p=>p.health<=0||p.age>100);if(deaths.length)c.people=c.people.filter(p=>!deaths.includes(p));if(c.food<0&&c.people.length){let hungry=Math.min(c.people.length,Math.ceil(Math.abs(c.food)/4));for(let i=0;i<hungry;i++)c.people.splice(Math.floor(rnd()*c.people.length),1);c.food=0;log(c.name+' suffers famine.');}let births=Math.floor(c.people.length*birthRate*4);if(rnd()<c.people.length*birthRate*4%1)births++;for(let i=0;i<births&&c.people.length<5000;i++)c.people.push(person());if(c.people.length>0&&rnd()<.04)c.food+=rand(10,35);if(rnd()<.015){let disaster=['drought','plague','wildfire','flood'][Math.floor(rnd()*4)],loss=Math.floor(c.people.length*rand(.03,.18));c.people.splice(0,loss);c.food*=.65;log(disaster+' strikes '+c.name+'; '+loss+' lives lost.');}
-// technology
-let techChance=.003+c.traits.innovation/10000+c.people.length/30000;if(rnd()<techChance){c.tech++;techTotal++;let tech=['Agriculture','Pottery','Bronze Working','Iron Tools','Writing','Sailing','Medicine','Engineering','Printing','Steam Power','Electricity','Computing'][Math.min(c.tech-1,11)];log(c.name+' discovers '+tech+'!');}
-// expand
-if(c.people.length>3&&rnd()<.15+c.traits.cooperation/500){let base=c.settlements[Math.floor(rnd()*c.settlements.length)],nx=clamp(base.x+Math.floor(rand(-4,5)),0,W-1),ny=clamp(base.y+Math.floor(rand(-4,5)),0,H-1);if(land[ny][nx]&&owner[ny][nx]===-1){owner[ny][nx]=c.id;c.territory++;if(rnd()<.04&&c.people.length>25){c.settlements.push({x:nx,y:ny,pop:Math.floor(c.people.length/3)});log(c.name+' establishes a new settlement.');}}}
-// settlement growth
-for(let s of c.settlements)s.pop=Math.max(1,Math.floor(c.people.length/c.settlements.length));}
-// conflict if neighbors near each other
-if(civs.every(c=>c.alive)&&rnd()<.01+(civs[0].traits.aggression+civs[1].traits.aggression)/10000){let a=civs[0],b=civs[1];let winner=(a.people.length*(.5+a.traits.aggression/150)+a.tech*5+rand(0,15))>(b.people.length*(.5+b.traits.aggression/150)+b.tech*5+rand(0,15))?a:b,loser=winner===a?b:a;let casualties=Math.floor(loser.people.length*rand(.01,.12));loser.people.splice(0,casualties);winner.food+=rand(5,25);log('Conflict erupts! '+winner.name+' gains advantage; '+casualties+' casualties.');if(rnd()<.25&&loser.territory>1){let cell=findOwnedCell(loser.id);if(cell){owner[cell.y][cell.x]=winner.id;winner.territory++;loser.territory--;log(winner.name+' captures territory.');}}}
-if(year%100===0)log('Century '+year+': '+civs.map(c=>c.name+' ('+c.people.length+')').join(' vs '));if(year%5===0)render();updateUI();}
-function findOwnedCell(id){for(let tries=0;tries<500;tries++){let x=Math.floor(rnd()*W),y=Math.floor(rnd()*H);if(owner[y][x]===id)return{x,y};}return null;}
-function render(){let cw=canvas.width/W,ch=canvas.height/H;ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let o=owner[y][x];if(!land[y][x]){ctx.fillStyle='#12344c';}else if(land[y][x]===2){ctx.fillStyle='#556b70';}else if(o>=0){ctx.fillStyle=civs[o]?.color||'#777';}else{ctx.fillStyle=(x+y)%2?'#3d735b':'#477f64';}ctx.fillRect(x*cw,y*ch,cw+1,ch+1);if(land[y][x]===2&&o<0){ctx.fillStyle='#73858a';ctx.fillRect(x*cw+cw*.3,y*ch+ch*.3,cw*.4,ch*.4);}}
-for(let c of civs){ctx.fillStyle='#ffffff';for(let s of c.settlements){ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(3,Math.min(9,2+Math.sqrt(s.pop)/2)),0,Math.PI*2);ctx.fill();ctx.fillStyle=c.color;ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(2,Math.min(7,1.5+Math.sqrt(s.pop)/2)),0,Math.PI*2);ctx.fill();}}if(selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(selected.x*cw,selected.y*ch,cw,ch);}}
-function updateUI(){ $('year').textContent=year;$('yearBadge').textContent='Year '+year;$('total').textContent=civs.reduce((s,c)=>s+c.people.length,0).toLocaleString();$('tech').textContent=civs.reduce((s,c)=>s+c.tech,0);$('land').textContent=Math.round(civs.reduce((s,c)=>s+c.territory,0)/(W*H)*100)+'%';$('mapStatus').textContent=running?'Simulation running':'Paused';for(let c of civs){let el=$('report'+(c.id?'B':'A'));el.innerHTML=`<h3 style="color:${c.color};margin:0 0 6px">${escapeHtml(c.name)}</h3><p>Population: <b>${c.people.length.toLocaleString()}</b></p><p>Settlements: ${c.settlements.length}</p><p>Technology: ${techName(c.tech)}</p><p>Territory: ${c.territory} tiles</p><p>Food: ${Math.floor(c.food)}</p><p>War score: ${c.war}</p>`;} $('events').innerHTML=events.map(e=>`<div class="event"><b>Year ${e.year}:</b> ${escapeHtml(e.msg)}</div>`).join('');}
-function techName(t){let names=['Stone Age','Agriculture','Pottery','Bronze Age','Iron Age','Writing','Sailing','Medicine','Engineering','Printing','Industrial','Electric','Modern'];return names[Math.min(t,names.length-1)];}function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
+function log(msg){events.unshift({year,msg});if(events.length>160)events.pop();}
+
+function aliveCivs(){return civs.filter(c=>c.alive&&c.pop>0);}
+
+function tick(){year++;for(let c of civs){if(!c.alive||c.pop<=0)continue;c.traits=readTraits(c.id);
+
+let foodProduction=c.pop*(.38+c.traits.cooperation/250+c.tech*.025)*(1+c.cities.length*.08);c.food+=foodProduction;c.food-=c.pop*.33;
+
+let growth=.003+c.traits.fertility/10000+c.tech*.0003;if(c.food>c.pop*.7&&c.happiness>35)c.pop*=1+growth;else c.pop*=1+growth*.25;
+
+c.pop=Math.max(0,Math.floor(c.pop));c.food=Math.max(-1000,Math.min(100000000,c.food));c.happiness=clamp(c.happiness+(c.food>c.pop*.2?1:-3)+c.traits.cooperation*.008-rnd()*2,0,100);
+
+c.stability=clamp(c.stability+(c.happiness-55)*.025+c.traits.cooperation*.008-c.unrest*.04-rnd()*1.5,0,100);
+
+c.unrest=Math.max(0,c.unrest-(c.stability>50?1:0.2));
+
+if(c.food<c.pop*.12&&rnd()<.24){let loss=Math.floor(c.pop*rand(.015,.09));c.pop=Math.max(1,c.pop-loss);c.happiness-=12;c.unrest+=12;log('FAMINE in '+c.name+'! Food shortage kills '+loss.toLocaleString()+' people and sparks unrest.');}
+
+if(rnd()<.012){let disaster=['Drought','Flood','Wildfire','Crop blight','Severe storm'][Math.floor(rnd()*5)],loss=Math.floor(c.pop*rand(.002,.035));c.pop=Math.max(1,c.pop-loss);c.food*=rand(.55,.85);c.unrest+=rand(2,8);log(disaster+' strikes '+c.name+'; '+loss.toLocaleString()+' people lost.');}
+
+if(c.epidemic>0){let mortality=c.epidemic*(.018+Math.max(0,5-c.tech)*.004);let loss=Math.floor(c.pop*mortality);c.pop=Math.max(1,c.pop-loss);c.epidemic=Math.max(0,c.epidemic-1);c.happiness-=4;c.unrest+=3;if(c.epidemic===0)log('The epidemic fades in '+c.name+'.');}
+
+if(rnd()<.009){let disease=diseases[Math.floor(rnd()*diseases.length)];c.epidemic=rand(2,6);let loss=Math.floor(c.pop*rand(.005,.025));c.pop=Math.max(1,c.pop-loss);log(disease+' emerges in '+c.name+'. Medical knowledge and sanitation will affect its toll.');}
+
+let scienceChance=.004+c.traits.innovation/10000+c.pop/500000+c.tech*.0005;if(rnd()<scienceChance&&c.tech<techs.length){c.tech++;c.knowledge+=rand(3,10);let t=techs[c.tech-1];log(c.name+' develops '+t+'!');if(t==='Agriculture')c.food*=1.25;if(t==='Medicine'||t==='Sanitation')c.epidemic=Math.max(0,c.epidemic-1);}
+
+if(c.pop>20&&rnd()<.035+c.traits.cooperation/1500){let base=c.cities[Math.floor(rnd()*c.cities.length)],nx=clamp(base.x+Math.floor(rand(-5,6)),0,W-1),ny=clamp(base.y+Math.floor(rand(-5,6)),0,H-1);if(terrain[ny][nx]===1&&owner[ny][nx]===-1){owner[ny][nx]=c.id;c.territory++;if(rnd()<.12&&c.pop>80){c.cities.push({x:nx,y:ny,pop:Math.floor(c.pop/c.cities.length),name:'Settlement '+c.cities.length});log(c.name+' founds a new settlement.');}}}
+
+c.cities.forEach(s=>s.pop=Math.floor(c.pop/c.cities.length));c.wealth=Math.max(0,c.wealth+c.pop*.01+c.tech*.5-c.unrest*.1);c.military=Math.max(1,Math.floor(c.pop*(.015+c.traits.aggression/5000)+c.tech*.8));
+
+if(c.stability<25&&rnd()<.06){let old=c.government;c.government=govs[Math.floor(rnd()*govs.length)];c.stability=rand(30,60);c.unrest=0;c.happiness-=8;log('GOVERNMENT CRISIS: '+c.name+' overthrows '+old+' and becomes '+c.government+'.');}
+
+if(c.happiness<25&&rnd()<.04){c.unrest+=rand(10,25);log('Riots and protests spread through '+c.name+'.');}
+
+if(c.unrest>35&&rnd()<.035){let loss=Math.floor(c.pop*rand(.03,.12));c.pop-=loss;c.stability-=20;c.government='Civil War';log('CIVIL WAR in '+c.name+'! '+loss.toLocaleString()+' people perish amid rebellion.');}
+
+if(c.tech>=3&&rnd()<.003){let newRel=religions[Math.floor(rnd()*religions.length)];if(newRel!==c.religion){let old=c.religion;c.religion=newRel;c.religionStrength=rand(20,80);log('A religious movement replaces '+old+' with '+newRel+' in '+c.name+'.');}}
+
+if(rnd()<.002){c.government=govs[Math.floor(rnd()*govs.length)];c.stability-=rand(5,20);log(c.name+' undergoes political upheaval; the new government is '+c.government+'.');}
+
+if(c.pop<1){c.alive=false;log(c.name+' collapses and vanishes from history.');}
+
+}
+
+if(aliveCivs().length>=2&&rnd()<.012+(civs[0].traits.aggression+civs[1].traits.aggression)/18000){war();}
+
+if(year%100===0)log('Century '+year+': '+aliveCivs().map(c=>c.name+' ('+c.pop.toLocaleString()+')').join(' · ')||'No surviving civilizations.');
+
+if(year%4===0)render();updateUI();}
+
+function war(){let a=civs[0],b=civs[1];if(!a.alive||!b.alive)return;let powerA=a.military*(1+a.tech*.08)+a.traits.aggression*1.3+rand(0,20),powerB=b.military*(1+b.tech*.08)+b.traits.aggression*1.3+rand(0,20),winner=powerA>powerB?a:b,loser=winner===a?b:a;let casualties=Math.floor(loser.pop*rand(.015,.07)),wc=Math.floor(winner.pop*rand(.002,.025));loser.pop=Math.max(1,loser.pop-casualties);winner.pop=Math.max(1,winner.pop-wc);winner.food+=loser.food*.1;winner.unrest+=rand(1,7);loser.unrest+=rand(5,18);log('WAR: '+winner.name+' defeats '+loser.name+'. '+casualties.toLocaleString()+' casualties on the losing side.');
+
+if(loser.territory>1&&rnd()<.55){let cell=findOwnedCell(loser.id);if(cell){owner[cell.y][cell.x]=winner.id;winner.territory++;loser.territory--;log(winner.name+' annexes territory from '+loser.name+'.');}}
+
+if(loser.pop<winner.pop*.08&&rnd()<.25){loser.alive=false;winner.pop+=loser.pop;log(winner.name+' conquers and absorbs '+loser.name+'!');}}
+
+function findOwnedCell(id){for(let tries=0;tries<1000;tries++){let x=Math.floor(rnd()*W),y=Math.floor(rnd()*H);if(owner[y][x]===id)return{x,y};}return null;}
+
+function render(){let cw=canvas.width/W,ch=canvas.height/H;ctx.clearRect(0,0,canvas.width,canvas.height);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let o=owner[y][x];if(!terrain[y][x])ctx.fillStyle='#12344c';else if(terrain[y][x]===2)ctx.fillStyle='#637980';else if(o>=0)ctx.fillStyle=civs[o]?.color||'#777';else ctx.fillStyle=(x+y)%2?'#3d735b':'#477f64';ctx.fillRect(x*cw,y*ch,cw+1,ch+1);if(terrain[y][x]===2&&o<0){ctx.fillStyle='#a0adb0';ctx.fillRect(x*cw+cw*.3,y*ch+ch*.3,cw*.4,ch*.4);}}
+
+for(let c of civs){if(!c.alive)continue;for(let s of c.cities){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(3,Math.min(10,2+Math.sqrt(s.pop)/3)),0,Math.PI*2);ctx.fill();ctx.fillStyle=c.color;ctx.beginPath();ctx.arc((s.x+.5)*cw,(s.y+.5)*ch,Math.max(2,Math.min(8,1.5+Math.sqrt(s.pop)/3)),0,Math.PI*2);ctx.fill();}}
+
+if(selected){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(selected.x*cw,selected.y*ch,cw,ch);}}
+
+function updateUI(){$('year').textContent=year;$('yearBadge').textContent='Year '+year;$('total').textContent=civs.reduce((s,c)=>s+(c.alive?c.pop:0),0).toLocaleString();$('tech').textContent=civs.reduce((s,c)=>s+c.tech,0);$('land').textContent=Math.round(civs.reduce((s,c)=>s+c.territory,0)/(W*H)*100)+'%';$('mapStatus').textContent=running?'Running':'Paused';for(let c of civs){let el=$('report'+(c.id?'B':'A'));el.innerHTML=`<h3 style="color:${c.color};margin:0 0 6px">${esc(c.name)} ${c.alive?'':'☠️'}</h3><p>Population: <b>${c.pop.toLocaleString()}</b></p><p>Settlements: ${c.cities.length}</p><p>Technology: ${c.tech?techs[Math.min(c.tech-1,techs.length-1)]:'Stone Age'} (${c.tech})</p><p>Government: ${esc(c.government)}</p><p>Religion: ${esc(c.religion)}</p><p>Territory: ${c.territory} tiles</p><p>Food reserve: ${Math.floor(c.food).toLocaleString()}</p><p>Happiness: ${Math.floor(c.happiness)} · Stability: ${Math.floor(c.stability)}</p><p>Military: ${c.military.toLocaleString()} · Unrest: ${Math.floor(c.unrest)}</p><p>${c.epidemic>0?'🦠 Epidemic active ('+Math.ceil(c.epidemic)+' years)':'🟢 No active epidemic'}</p>`;}$('events').innerHTML=events.map(e=>`<div class="event"><b>Year ${e.year}:</b> ${esc(e.msg)}</div>`).join('');}
+
+function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+
 function start(){if(running){running=false;clearInterval(timer);$('run').textContent='▶ Run';}else{running=true;$('run').textContent='⏸ Pause';timer=setInterval(()=>{for(let i=0;i<speed;i++)tick();},220);}updateUI();}
-$('run').onclick=start;$('step').onclick=()=>{if(!running)tick();};$('speed').onclick=()=>{speed=speed===1?5:speed===5?20:speed===20?100:1;$('speed').textContent='⏩ Speed: '+speed+'x';};$('reset').onclick=makeWorld;$('scenario').onclick=()=>{$('nameA').value='The Thinkers';$('nameB').value='The Warriors';$('innovA').value=78;$('aggA').value=25;$('coopA').value=78;$('fertA').value=60;$('innovB').value=40;$('aggB').value=82;$('coopB').value=42;$('fertB').value=72;makeWorld();};$('randomTraits').onclick=()=>{for(let id of ['A','B'])for(let t of ['innov','agg','coop','fert'])$(t+id).value=Math.floor(rnd()*100);makeWorld();};document.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('input',()=>el.nextElementSibling.value=el.value));document.querySelectorAll('input[type=text],input[type=color]').forEach(el=>el.addEventListener('change',()=>{civs.forEach(c=>{c.name=$(c.id?'nameB':'nameA').value;c.color=$(c.id?'colorB':'colorA').value;});render();updateUI();}));$('simulate').onclick=()=>{let n=+$('batch').value;running=false;clearInterval(timer);$('run').textContent='▶ Run';for(let i=0;i<n;i++)tick();$('experimentResult').textContent=`After ${n} years: ${civs[0].name} ${civs[0].people.length.toLocaleString()} people, ${civs[0].tech} tech; ${civs[1].name} ${civs[1].people.length.toLocaleString()} people, ${civs[1].tech} tech. ${civs[0].people.length>civs[1].people.length?'Population leader: '+civs[0].name:civs[1].people.length>civs[0].people.length?'Population leader: '+civs[1].name:'Population tie!'}`;};canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);selected={x,y};let o=owner[y]?.[x];$('message').textContent=o>=0?`${civs[o].name} territory · Tile ${x},${y}`:land[y]?.[x]?'Unclaimed land · fertile terrain':'Ocean tile';render();});
+
+$('run').onclick=start;$('step').onclick=()=>{if(!running)tick();};$('speed').onclick=()=>{speed=speed===1?5:speed===5?20:speed===20?100:1;$('speed').textContent='⏩ Speed: '+speed+'x';};$('reset').onclick=makeWorld;
+
+$('scenario').onclick=()=>{$('nameA').value='The Thinkers';$('nameB').value='The Warriors';$('innovA').value=78;$('aggA').value=25;$('coopA').value=78;$('fertA').value=60;$('innovB').value=40;$('aggB').value=82;$('coopB').value=42;$('fertB').value=72;makeWorld();};
+
+$('randomTraits').onclick=()=>{for(let id of ['A','B'])for(let t of ['innov','agg','coop','fert'])$(t+id).value=Math.floor(rnd()*100);makeWorld();};
+
+document.querySelectorAll('input[type=range]').forEach(el=>el.addEventListener('input',()=>el.nextElementSibling.value=el.value));
+
+document.querySelectorAll('input[type=text],input[type=color]').forEach(el=>el.addEventListener('change',()=>{civs.forEach(c=>{c.name=$(c.id?'nameB':'nameA').value;c.color=$(c.id?'colorB':'colorA').value;});render();updateUI();}));
+
+$('simulate').onclick=()=>{let n=+$('batch').value;running=false;clearInterval(timer);$('run').textContent='▶ Run';for(let i=0;i<n;i++)tick();$('experimentResult').textContent=`After ${n.toLocaleString()} years: ${civs.map(c=>c.name+': '+(c.alive?c.pop.toLocaleString()+' population, '+c.tech+' tech, '+c.government:'collapsed')).join(' | ')}.`;};
+
+canvas.addEventListener('click',e=>{let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);selected={x,y};let o=owner[y]?.[x];$('message').textContent=o>=0?`${civs[o].name} territory · Tile ${x},${y}`:terrain[y]?.[x]?'Unclaimed land':'Ocean tile';render();});
+
 makeWorld();
+
 })();
+
 </script></body></html>
